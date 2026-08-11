@@ -1,0 +1,34 @@
+<Window x:Class="StormSnap.Views.CaptureOverlay"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None" 
+        AllowsTransparency="True" 
+        Topmost="True"
+        Background="#33000000" 
+        WindowState="Maximized" 
+        ShowInTaskbar="False"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown"
+        MouseMove="Window_MouseMove"
+        MouseLeftButtonUp="Window_MouseLeftButtonUp"
+        Cursor="Cross"
+        SnapsToDevicePixels="True"
+        UseLayoutRounding="True">
+    
+    <Window.Resources>
+        <!-- Optimize rendering with bitmap caching -->
+        <Style x:Key="SelectionRectStyle" TargetType="Rectangle">
+            <Setter Property="Fill" Value="#2200FFFF"/>
+            <Setter Property="Stroke" Value="#00FFFF"/>
+            <Setter Property="StrokeThickness" Value="2"/>
+            <Setter Property="Visibility" Value="Collapsed"/>
+            <Setter Property="IsHitTestVisible" Value="False"/>
+            <Setter Property="CacheMode" Value="BitmapCache"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+        </Style>
+    </Window.Resources>
+    
+    <Canvas>
+        <Rectangle x:Name="SelectionRect" 
+                   Style="{StaticResource SelectionRectStyle}"/>
+    </Canvas>
+</Window>   

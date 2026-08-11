@@ -1,0 +1,93 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- 
+        STORM (X-MEN) CANONICAL PALETTE 
+        Corrections: Removed purple tones. Implemented Charcoal, Electric Cyan, 
+        and Glowing White for power states. Added Gold for royal heritage.
+    -->
+
+    <!-- 1. Core Colors -->
+    <Color x:Key="StormBlack">#121212</Color>
+    <Color x:Key="StormGrey">#2C3539</Color>
+    <Color x:Key="ElectricCyanColor">#00FFFF</Color>
+    <Color x:Key="GoddessGoldColor">#D4AF37</Color>
+    <Color x:Key="PowerWhiteColor">#FFFFFF</Color>
+
+    <!-- 2. Brushes & Identity Keys -->
+    <!-- Flag Corrected: Explicitly named 'NeonCyan' as required by XAML audit -->
+    <SolidColorBrush x:Key="NeonCyan" Color="{StaticResource ElectricCyanColor}"/>
+    <SolidColorBrush x:Key="StormWhiteBrush" Color="{StaticResource PowerWhiteColor}"/>
+    <SolidColorBrush x:Key="StormGoldBrush" Color="{StaticResource GoddessGoldColor}"/>
+
+    <!-- 3. Storm Gradient Background -->
+    <!-- Flag Corrected: Replaces 'Purple Space' with Turbulent Night Sky aesthetic -->
+    <LinearGradientBrush x:Key="StormGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="{StaticResource StormBlack}" Offset="0.0" />
+        <GradientStop Color="{StaticResource StormGrey}" Offset="0.5" />
+        <GradientStop Color="{StaticResource StormBlack}" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <!-- 4. Glowing Effects (Performance & Quality Tiers) -->
+    
+    <!-- Flag Corrected: Explicitly named 'NeonGlow' as required by XAML audit -->
+    <DropShadowEffect x:Key="NeonGlow" 
+                      Color="{StaticResource ElectricCyanColor}" 
+                      BlurRadius="15" 
+                      ShadowDepth="0" 
+                      Opacity="0.7"
+                      RenderingBias="Performance"/>
+
+    <!-- High-intensity glow for 'Power Active' states (Lightning/Eyes) -->
+    <DropShadowEffect x:Key="StormGlowActive" 
+                      Color="{StaticResource PowerWhiteColor}" 
+                      BlurRadius="25" 
+                      ShadowDepth="0" 
+                      Opacity="1.0"
+                      RenderingBias="Quality"/>
+
+    <!-- 5. Interactive Button Styles -->
+    <Style x:Key="StormButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{StaticResource NeonCyan}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource NeonCyan}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="10,5"/>
+        <Setter Property="FontFamily" Value="Segoe UI Semibold"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Border"
+                            Background="{TemplateBinding Background}" 
+                            BorderBrush="{TemplateBinding BorderBrush}" 
+                            BorderThickness="{TemplateBinding BorderThickness}" 
+                            CornerRadius="2">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <!-- Hover Correction: Charging Energy (Cyan Glow) -->
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#1500FFFF"/>
+                <Setter Property="Effect" Value="{StaticResource NeonGlow}"/>
+            </Trigger>
+            <!-- Click Correction: Lightning Discharge (White Flash) -->
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Foreground" Value="{StaticResource StormWhiteBrush}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource StormWhiteBrush}"/>
+                <Setter Property="Effect" Value="{StaticResource StormGlowActive}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- 6. Close Button Override -->
+    <Style x:Key="CloseButtonStyle" TargetType="Button" BasedOn="{StaticResource StormButtonStyle}">
+        <Setter Property="Width" Value="35"/>
+        <Setter Property="Height" Value="30"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Content" Value="✕"/>
+    </Style>
+
+</ResourceDictionary>

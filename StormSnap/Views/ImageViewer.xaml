@@ -1,0 +1,39 @@
+<UserControl x:Class="StormSnap.Views.ImageViewer"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Border BorderBrush="#00BFFF" BorderThickness="2" Background="#22000000">
+            <Canvas x:Name="ViewerCanvas" ClipToBounds="True"
+                    MouseWheel="ViewerCanvas_MouseWheel"
+                    MouseLeftButtonDown="ViewerCanvas_MouseLeftButtonDown"
+                    MouseMove="ViewerCanvas_MouseMove"
+                    MouseLeftButtonUp="ViewerCanvas_MouseLeftButtonUp">
+                <Image x:Name="Image" RenderTransformOrigin="0.5,0.5"
+                       Source="{Binding ImageDocument.CurrentImage}">
+                    <Image.RenderTransform>
+                        <TransformGroup>
+                            <ScaleTransform x:Name="ScaleTransform"/>
+                            <TranslateTransform x:Name="TranslateTransform"/>
+                        </TransformGroup>
+                    </Image.RenderTransform>
+                </Image>
+                <TextBlock x:Name="ZoomIndicator"
+                           Text="100%"
+                           Visibility="Collapsed"
+                           Foreground="#FFFFFF"
+                           Background="#AA121212"
+                           Padding="8,4"
+                           Canvas.Left="12"
+                           Canvas.Top="12"
+                           IsHitTestVisible="False"/>
+                <!-- Crop overlay -->
+                <Rectangle x:Name="CropOverlay" Fill="#4400FFFF" Stroke="#00FFFF"
+                           StrokeThickness="1" Visibility="Collapsed" IsHitTestVisible="False"
+                           Width="{Binding CropViewModel.Width}"
+                           Height="{Binding CropViewModel.Height}"
+                           Canvas.Left="{Binding CropViewModel.X}"
+                           Canvas.Top="{Binding CropViewModel.Y}"/>
+            </Canvas>
+        </Border>
+    </Grid>
+</UserControl>
